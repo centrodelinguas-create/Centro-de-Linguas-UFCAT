@@ -1,0 +1,30 @@
+# Credenciais e configuração local
+.env
+.claude/settings.local.json
+
+# Dados reais de alunos — NUNCA versionar (CPF, RG, nascimento, endereço)
+MATRÍCULAS/
+1 - MODELO DE CONTRATO/**/~$*.docx
+
+# Fotos de usuários enviadas em tempo de execução
+avatars/*
+!avatars/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Logs
+*.log
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Editor / SO
+.vscode/
+.idea/
+Thumbs.db

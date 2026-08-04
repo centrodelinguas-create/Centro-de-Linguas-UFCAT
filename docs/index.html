@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Centro de Línguas — Sistema de Gestão</title>
+<meta name="description" content="Sistema de gestão desktop para uma escola de idiomas: matrículas, frequência, pagamentos e contratos." />
+<style>
+  :root {
+    --bg: #faf9f7;
+    --surface: #ffffff;
+    --text: #1c1a17;
+    --text-muted: #5a5650;
+    --border: #e7e3dc;
+    --accent: #8a4a2f;
+    --accent-soft: #f3e6dd;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17140f;
+      --surface: #201c17;
+      --text: #f1ede6;
+      --text-muted: #b3ab9f;
+      --border: #34302a;
+      --accent: #e08a5f;
+      --accent-soft: #3a2a20;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 5rem;
+  }
+  header {
+    margin-bottom: 3rem;
+  }
+  .eyebrow {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    margin: 0 0 1rem;
+    letter-spacing: -0.01em;
+  }
+  .lede {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 60ch;
+  }
+  section {
+    margin-top: 3rem;
+  }
+  h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.85rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+  }
+  .card h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+  }
+  .card p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .pill {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .architecture {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .layer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.92rem;
+  }
+  .layer strong { color: var(--text); }
+  .layer span { color: var(--text-muted); }
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.88rem;
+  }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Sistema de gestão · uso interno</div>
+    <h1>Centro de Línguas</h1>
+    <p class="lede">
+      Aplicação desktop para administrar matrículas, frequência, pagamentos
+      e contratos de uma escola de idiomas — rodando localmente, sem
+      dependência de nuvem.
+    </p>
+  </header>
+
+  <section>
+    <h2>O que o sistema faz</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Matrículas</h3>
+        <p>Cadastro de alunos, cursos e turmas, com controle de vagas e regras de duplicidade.</p>
+      </div>
+      <div class="card">
+        <h3>Frequência</h3>
+        <p>Registro de presença de alunos e de professores por turma e por aula.</p>
+      </div>
+      <div class="card">
+        <h3>Pagamentos</h3>
+        <p>Geração e baixa de mensalidades vinculadas a cada matrícula.</p>
+      </div>
+      <div class="card">
+        <h3>Contratos</h3>
+        <p>Preenchimento automático dos modelos oficiais de contrato a partir dos dados da matrícula.</p>
+      </div>
+      <div class="card">
+        <h3>Permissões</h3>
+        <p>Login e controle de acesso por papel: coordenadora, secretário e professor.</p>
+      </div>
+      <div class="card">
+        <h3>Relatórios</h3>
+        <p>Frequência por turma e resumo financeiro, com exportação em CSV.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Arquitetura</h2>
+    <div class="architecture">
+      <div class="layer"><strong>ui/</strong> <span>— telas Streamlit; só chamam funções de <code>core/</code></span></div>
+      <div class="layer"><strong>core/</strong> <span>— regras de negócio; não sabe nada sobre telas</span></div>
+      <div class="layer"><strong>database/</strong> <span>— modelos SQLAlchemy e conexão com o PostgreSQL</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Stack</h2>
+    <div class="stack">
+      <span class="pill">Python</span>
+      <span class="pill">SQLAlchemy 2.0</span>
+      <span class="pill">PostgreSQL</span>
+      <span class="pill">Streamlit</span>
+      <span class="pill">bcrypt</span>
+      <span class="pill">python-docx</span>
+    </div>
+  </section>
+
+  <footer>
+    Código e documentação completa no repositório (privado).
+  </footer>
+</main>
+</body>
+</html>
